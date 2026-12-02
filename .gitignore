@@ -1,0 +1,39 @@
+# Python & Environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+
+# PyTorch Checkpoints & Heavy Weights (Use LFS or private artifact storage for submissions)
+checkpoints/*.pt
+checkpoints/*.onnx
+checkpoints/*.pth
+*.pt
+*.pth
+*.onnx
+
+# Data & Large Datasets
+datasets/raw/
+data/raw/
+*.coco.json
+*.jsonl
+
+# Logs & Summaries
+*.log
+runs/
+wandb/
+.tensorboard/
+
+# OS Specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editors
+.idea/
+.vscode/
+*.swp
+*.swo

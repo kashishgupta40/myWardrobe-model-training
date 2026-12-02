@@ -1,0 +1,26 @@
+# Multi-Dataset Classifier Baseline Training Configuration
+model:
+  name: "MultiDatasetFashionNet"
+  architecture: "ResNet50"
+  num_categories: 10
+  num_ethnic_subtypes: 5
+
+training:
+  epochs: 5
+  batch_size: 32
+  learning_rate: 0.0001
+  optimizer: "Adam"
+  loss_weights:
+    category: 1.0
+    ethnic: 0.5
+  seed: 42
+  num_workers: 0
+
+preprocessing:
+  image_size: [224, 224]
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+dataset:
+  name: "Kya Pehnu Real Photographic Verified Dataset"
+  max_samples: 300
