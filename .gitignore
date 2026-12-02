@@ -7,16 +7,26 @@ venv/
 env/
 ENV/
 
-# PyTorch Checkpoints & Heavy Weights (Use LFS or private artifact storage for submissions)
+# Scratch Training Checkpoints (keep submissions/*.pt via Git LFS!)
 checkpoints/*.pt
-checkpoints/*.onnx
 checkpoints/*.pth
+checkpoints/*.onnx
+checkpoints/*.tmp
+*.pt.tmp
+
+# Ignore raw/local weights outside submissions/
 *.pt
 *.pth
 *.onnx
+!submissions/*.pt
+!submissions/*.pth
+!submissions/*.onnx
 
-# Data & Large Datasets
-datasets/raw/
+# Data & Large Datasets (Never commit raw images or generated manifests)
+datasets/raw/*
+!datasets/raw/.gitkeep
+datasets/manifests/*
+!datasets/manifests/.gitkeep
 data/raw/
 *.coco.json
 *.jsonl

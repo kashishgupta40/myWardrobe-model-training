@@ -1,0 +1,444 @@
+{
+  "taxonomyVersion": "1.0.0",
+  "description": "Kya Pehnu? Authoritative Canonical Versioned Fashion Taxonomy",
+  "categories": [
+    {
+      "id": "UPPER_BODY",
+      "displayName": "Tops",
+      "fashionDomain": "WESTERN",
+      "garmentStructure": "SEPARATE",
+      "outfitRole": "UPPER",
+      "subtypes": [
+        {
+          "id": "T_SHIRT",
+          "displayName": "T-Shirt",
+          "aliases": ["t-shirt", "t shirt", "t-shirts", "t shirts", "tee", "tees", "tshirt", "tshirts", "top t-shirt", "basic t-shirt", "graphic t-shirt", "oversized t-shirt", "polo t-shirt", "v-neck t-shirt"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "SHIRT",
+          "displayName": "Shirt",
+          "aliases": ["shirt", "shirts", "formal shirt", "casual shirt", "denim shirt", "oversized shirt", "linen shirt", "printed shirt", "checked shirt", "button-down shirt"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "BLOUSE",
+          "displayName": "Blouse",
+          "aliases": ["blouse", "blouses", "traditional blouse"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "CROP_TOP",
+          "displayName": "Crop Top",
+          "aliases": ["crop top", "crop tops", "cropped top", "crop t-shirt", "crop blouse", "bralette top"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "TOP",
+          "displayName": "Top",
+          "aliases": ["top", "tops", "tank top", "halter top", "tube top", "off-shoulder top", "peplum top", "wrap top", "tunic top", "camisole"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "HOODIE",
+          "displayName": "Hoodie",
+          "aliases": ["hoodie", "hoodies", "sweatshirt", "sweatshirts", "hooded sweatshirt", "pullover hoodie", "zip hoodie"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "SWEATER",
+          "displayName": "Sweater",
+          "aliases": ["sweater", "sweaters", "pullover", "turtleneck", "knit sweater", "cardigan", "thermal top"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "CORSET",
+          "displayName": "Corset",
+          "aliases": ["corset", "corsets", "bodysuit"],
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    {
+      "id": "LOWER_BODY",
+      "displayName": "Bottoms",
+      "fashionDomain": "WESTERN",
+      "garmentStructure": "SEPARATE",
+      "outfitRole": "LOWER",
+      "subtypes": [
+        {
+          "id": "JEANS",
+          "displayName": "Jeans",
+          "aliases": ["jeans", "jean", "skinny jeans", "slim fit jeans", "straight fit jeans", "wide leg jeans", "bootcut jeans", "flared jeans", "boyfriend jeans", "mom jeans", "baggy jeans", "high-waist jeans"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "TROUSERS",
+          "displayName": "Trousers",
+          "aliases": ["trousers", "trouser", "pants", "pant", "formal trousers", "straight trousers", "wide-leg trousers", "palazzo trousers", "pleated trousers", "cargo trousers", "linen trousers", "chinos", "leggings", "jeggings", "joggers", "track pants"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "SHORTS",
+          "displayName": "Shorts",
+          "aliases": ["shorts", "short", "denim shorts", "casual shorts", "cycling shorts", "bermuda shorts"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "SKIRT",
+          "displayName": "Skirt",
+          "aliases": ["skirt", "skirts", "mini skirt", "midi skirt", "maxi skirt", "pencil skirt", "a-line skirt", "pleated skirt", "wrap skirt", "denim skirt", "circle skirt"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "ETHNIC_BOTTOM",
+          "displayName": "Ethnic Bottom",
+          "aliases": ["culottes", "dhoti pants", "harem pants", "salwar", "churidar", "patiala salwar", "palazzos"],
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    {
+      "id": "ONE_PIECE",
+      "displayName": "Dresses",
+      "fashionDomain": "WESTERN",
+      "garmentStructure": "ONE_PIECE",
+      "outfitRole": "ONE_PIECE",
+      "subtypes": [
+        {
+          "id": "DRESS",
+          "displayName": "Dress",
+          "aliases": ["dress", "dresses", "mini dress", "midi dress", "maxi dress", "a-line dress", "bodycon dress", "wrap dress", "shirt dress", "slip dress", "sundress", "cocktail dress", "evening dress", "formal dress", "casual dress", "denim dress", "sweater dress", "fit-and-flare dress"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "GOWN",
+          "displayName": "Gown",
+          "aliases": ["gown", "gowns", "ball gown", "traditional gown"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "JUMPSUIT",
+          "displayName": "Jumpsuit",
+          "aliases": ["jumpsuit", "jumpsuits", "romper", "playsuit", "unitard", "catsuit"],
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    {
+      "id": "TRADITIONAL_INDIAN",
+      "displayName": "Ethnic Wear",
+      "fashionDomain": "INDIAN_ETHNIC",
+      "garmentStructure": "DRAPED",
+      "outfitRole": "ETHNIC_SET",
+      "subtypes": [
+        {
+          "id": "SAREE",
+          "displayName": "Saree",
+          "aliases": ["saree", "sarees", "silk saree", "banarasi saree", "kanjivaram saree", "chanderi saree", "paithani saree", "bandhani saree", "cotton saree", "linen saree", "georgette saree", "chiffon saree", "organza saree", "net saree", "printed saree", "embroidered saree", "bridal saree", "party-wear saree", "traditional handloom saree"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "SAREE_BLOUSE",
+          "displayName": "Saree Blouse",
+          "aliases": ["saree blouse", "saree-blouse", "traditional blouse"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "KURTA",
+          "displayName": "Kurta",
+          "aliases": ["kurta", "kurtas", "short kurta", "long kurta", "straight kurta", "anarkali kurta", "asymmetric kurta", "angrakha kurta"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "KURTI",
+          "displayName": "Kurti",
+          "aliases": ["kurti", "kurtis", "a-line kurti", "straight kurti", "flared kurti", "shirt-style kurti", "short kurti", "long kurti"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "SALWAR_SUIT",
+          "displayName": "Salwar Suit",
+          "aliases": ["salwar suit", "straight suit", "patiala suit", "anarkali suit", "palazzo suit", "sharara suit", "gharara suit", "churidar suit", "kurta set"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "ETHNIC_DRESS",
+          "displayName": "Ethnic Dress",
+          "aliases": ["ethnic dress", "ethnic dresses", "anarkali", "anarkali dress", "anarkali gown", "ethnic gown", "indo-western dress"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "LEHENGA",
+          "displayName": "Lehenga",
+          "aliases": ["lehenga", "lehengas", "ghaghra", "bridal lehenga", "party-wear lehenga", "a-line lehenga", "flared lehenga", "mermaid lehenga", "embroidered lehenga"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "DUPATTA",
+          "displayName": "Dupatta",
+          "aliases": ["dupatta", "dupattas", "odhani", "shawl"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "ETHNIC_JACKET",
+          "displayName": "Ethnic Jacket",
+          "aliases": ["ethnic jacket", "nehru jacket", "sherwani", "achkan"],
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    {
+      "id": "OUTERWEAR",
+      "displayName": "Outerwear",
+      "fashionDomain": "WESTERN",
+      "garmentStructure": "LAYER",
+      "outfitRole": "OUTER_LAYER",
+      "subtypes": [
+        {
+          "id": "JACKET",
+          "displayName": "Jacket",
+          "aliases": ["jacket", "jackets", "denim jacket", "leather jacket", "bomber jacket", "puffer jacket", "biker jacket", "windbreaker", "varsity jacket"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "BLAZER",
+          "displayName": "Blazer",
+          "aliases": ["blazer", "blazers", "suit jacket"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "COAT",
+          "displayName": "Coat",
+          "aliases": ["coat", "coats", "trench coat", "overcoat", "wool coat", "peacoat", "parka"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "SHRUG",
+          "displayName": "Shrug",
+          "aliases": ["shrug", "shrugs", "poncho", "cape", "cardigan", "vest", "waistcoat", "bolero"],
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    {
+      "id": "FOOTWEAR",
+      "displayName": "Footwear",
+      "fashionDomain": "UNIVERSAL",
+      "garmentStructure": "FOOTWEAR",
+      "outfitRole": "FOOTWEAR",
+      "subtypes": [
+        {
+          "id": "SHOES",
+          "displayName": "Shoes",
+          "aliases": ["shoes", "shoe", "casual shoes", "footwear"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "SNEAKERS",
+          "displayName": "Sneakers",
+          "aliases": ["sneakers", "sneaker", "running shoes", "sports shoes", "training shoes", "walking shoes"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "FORMAL_SHOES",
+          "displayName": "Formal Shoes",
+          "aliases": ["formal shoes", "oxfords", "derby shoes", "brogues", "loafers"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "BOOTS",
+          "displayName": "Boots",
+          "aliases": ["boots", "boot", "ankle boots", "chelsea boots", "knee-high boots", "combat boots", "rain boots"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "HEELS",
+          "displayName": "Heels",
+          "aliases": ["heels", "heel", "stilettos", "block heels", "kitten heels", "platform heels", "wedges", "pumps"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "FLATS",
+          "displayName": "Flats",
+          "aliases": ["flats", "flat", "ballet flats", "mules", "slip-ons", "sandals", "slides", "flip-flops", "slippers", "espadrilles", "clogs"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "TRADITIONAL_FOOTWEAR",
+          "displayName": "Traditional Footwear",
+          "aliases": ["juttis", "jutti", "mojaris", "mojari", "kolhapuri chappals", "traditional footwear"],
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    {
+      "id": "BAGS_AND_LUGGAGE",
+      "displayName": "Bags",
+      "fashionDomain": "ACCESSORIES",
+      "garmentStructure": "CARRY",
+      "outfitRole": "BAG",
+      "subtypes": [
+        {
+          "id": "HANDBAG",
+          "displayName": "Handbag",
+          "aliases": ["handbag", "handbags", "tote bag", "shoulder bag", "sling bag", "crossbody bag", "hobo bag", "satchel", "bucket bag"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "CLUTCH",
+          "displayName": "Clutch",
+          "aliases": ["clutch", "clutches", "evening bag", "potli bag", "purse"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "BACKPACK",
+          "displayName": "Backpack",
+          "aliases": ["backpack", "backpacks", "mini backpack", "laptop bag", "messenger bag", "duffle bag", "travel bag"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "WALLET",
+          "displayName": "Wallet",
+          "aliases": ["wallet", "wallets", "card holder", "purse"],
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    {
+      "id": "JEWELLERY",
+      "displayName": "Jewellery",
+      "fashionDomain": "ACCESSORIES",
+      "garmentStructure": "ACCESSORY",
+      "outfitRole": "JEWELLERY",
+      "subtypes": [
+        {
+          "id": "NECKLACE",
+          "displayName": "Necklace",
+          "aliases": ["necklace", "necklaces", "chain", "pendant", "choker", "statement necklace", "layered necklace", "mangalsutra"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "EARRINGS",
+          "displayName": "Earrings",
+          "aliases": ["earrings", "earring", "studs", "hoops", "drops", "danglers", "jhumkas", "jhumka", "chandbalis", "ear cuffs"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "RING",
+          "displayName": "Ring",
+          "aliases": ["ring", "rings", "engagement ring", "cocktail ring", "statement ring", "stackable rings"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "BRACELET",
+          "displayName": "Bracelet",
+          "aliases": ["bracelet", "bracelets", "bangles", "bangle", "kadas", "kada"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "ETHNIC_JEWELLERY",
+          "displayName": "Ethnic Jewellery",
+          "aliases": ["anklet", "payal", "maang tikka", "matha patti", "nose ring", "nath", "waist chain", "kamarbandh", "brooch", "jewellery set"],
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    {
+      "id": "WATCHES_AND_WEARABLES",
+      "displayName": "Watches",
+      "fashionDomain": "ACCESSORIES",
+      "garmentStructure": "ACCESSORY",
+      "outfitRole": "ACCESSORY",
+      "subtypes": [
+        {
+          "id": "WATCH",
+          "displayName": "Watch",
+          "aliases": ["watch", "watches", "analog watch", "digital watch", "smartwatch", "fitness band", "smart ring"],
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    {
+      "id": "BELTS_AND_WAIST",
+      "displayName": "Belts",
+      "fashionDomain": "ACCESSORIES",
+      "garmentStructure": "ACCESSORY",
+      "outfitRole": "ACCESSORY",
+      "subtypes": [
+        {
+          "id": "BELT",
+          "displayName": "Belt",
+          "aliases": ["belt", "belts", "leather belt", "casual belt", "formal belt", "fabric belt", "waist belt", "corset belt", "statement belt"],
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    {
+      "id": "EYEWEAR",
+      "displayName": "Eyewear",
+      "fashionDomain": "ACCESSORIES",
+      "garmentStructure": "ACCESSORY",
+      "outfitRole": "ACCESSORY",
+      "subtypes": [
+        {
+          "id": "SUNGLASSES",
+          "displayName": "Sunglasses",
+          "aliases": ["sunglasses", "aviator sunglasses", "wayfarer sunglasses", "cat-eye sunglasses", "round sunglasses", "oversized sunglasses", "square sunglasses"],
+          "status": "ACTIVE"
+        },
+        {
+          "id": "GLASSES",
+          "displayName": "Glasses",
+          "aliases": ["glasses", "prescription glasses", "reading glasses", "blue-light glasses", "sports eyewear"],
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    {
+      "id": "HAIR_ACCESSORIES",
+      "displayName": "Hair Accessories",
+      "fashionDomain": "ACCESSORIES",
+      "garmentStructure": "ACCESSORY",
+      "outfitRole": "ACCESSORY",
+      "subtypes": [
+        {
+          "id": "HAIR_ACCESSORY",
+          "displayName": "Hair Accessory",
+          "aliases": ["hairband", "headband", "hair clip", "claw clip", "bobby pin", "hair pin", "scrunchie", "hair tie", "hair bow", "juda pin", "bridal hair accessory"],
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    {
+      "id": "SCARVES_AND_NECKWEAR",
+      "displayName": "Scarves",
+      "fashionDomain": "ACCESSORIES",
+      "garmentStructure": "ACCESSORY",
+      "outfitRole": "ACCESSORY",
+      "subtypes": [
+        {
+          "id": "SCARF",
+          "displayName": "Scarf",
+          "aliases": ["scarf", "scarves", "stole", "shawl", "muffler", "bandana", "neckerchief", "hijab", "pocket square", "tie", "bow tie"],
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    {
+      "id": "HEADWEAR",
+      "displayName": "Headwear",
+      "fashionDomain": "ACCESSORIES",
+      "garmentStructure": "WEARABLE",
+      "outfitRole": "ACCESSORY",
+      "subtypes": [
+        {
+          "id": "HAT",
+          "displayName": "Hat",
+          "aliases": ["hat", "hats", "baseball cap", "cap", "beanie", "bucket hat", "sun hat", "beret", "turban", "pagdi"],
+          "status": "ACTIVE"
+        }
+      ]
+    }
+  ]
+}

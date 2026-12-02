@@ -7,7 +7,7 @@ import json
 import random
 import logging
 from collections import Counter
-from typing import Dict, List, Tuple, Optional
+from typing import Dict, List, Tuple, Optional, Any
 from PIL import Image
 
 try:

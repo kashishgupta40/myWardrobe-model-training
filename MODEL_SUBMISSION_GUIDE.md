@@ -1,71 +1,48 @@
 # Candidate Model Submission Guide
 
-This guide describes how external contributors must format, document, and submit candidate model checkpoints and evaluation reports for owner review.
+This guide describes how contributors must package, verify, and upload trained model checkpoints and evaluation reports via Git LFS Pull Requests.
 
 ---
 
-## 📦 Required Submission Package
+## 📦 Required Submission Artifacts (Per Trained Model)
 
-A valid model submission consists of:
+Place both files inside `submissions/` using a clear versioned name (for example `submissions/clothing_v5_v1.pt` and `submissions/clothing_v5_v1.json`):
 
-1. **PyTorch Checkpoint File (`.pt`)**:
-   - Must contain model state dict, optimizer state dict, epoch, step, training history, class-to-index mapping, and RNG states.
-   - Example filename: `candidate_indofashion_resnet50_v1.pt`
+1. **PyTorch Checkpoint File (`submissions/<name>.pt`, tracked via Git LFS)**:
+   - Produced automatically by `scripts/train/train_model.py` (`*_best.pt`) and copied by `package_submission.py --copy-to-submissions`.
+   - Must NOT be marked `is_mock_checkpoint=True`.
 
-2. **SHA-256 Hash Manifest**:
-   - Cryptographic SHA-256 hash computed over the checkpoint file.
-
-3. **Submission JSON Report (`submissions/submission_name.json`)**:
-   - Machine-readable metadata describing training configuration, evaluation metrics, confusion matrix, and reproduction steps.
+2. **Submission Manifest (`submissions/<name>.json`)**:
+   - Generated automatically by `package_submission.py`, containing `modelKey`, `productionTarget`, `checkpointSha256`, `metrics`, `trainingConfig`, and `reproductionCommand`.
 
 ---
 
-## 📄 Submission JSON Schema
+## 🚀 Automated Packaging Command
 
-```json
-{
-  "submissionId": "candidate_20261025_001",
-  "contributor": "github_username",
-  "timestamp": "2026-10-25T12:00:00Z",
-  "modelName": "Improved IndoFashion ResNet-50",
-  "architecture": "IndoFashionResNet-ResNet50",
-  "datasetUsed": "IndoFashion-v1.0",
-  "checkpointSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "trainingConfig": {
-    "epochs": 10,
-    "batchSize": 32,
-    "learningRate": 0.0001,
-    "optimizer": "Adam",
-    "seed": 42
-  },
-  "metrics": {
-    "top1Accuracy": 90.2,
-    "macroF1": 0.8810,
-    "majorityClassRate": 12.5,
-    "perClassPrecision": {},
-    "perClassRecall": {},
-    "confusionMatrix": {}
-  },
-  "reproductionCommand": "python scripts/train/train_model.py --model indofashion --epochs 10 --batch-size 32 --seed 42"
-}
-```
-
----
-
-## 🚀 Submission Packaging Tool
-
-Contributors can generate the submission package automatically using:
 ```bash
-python scripts/package/package_submission.py --checkpoint checkpoints/candidate.pt --out submissions/my_candidate_submission.json
+python scripts/package/package_submission.py \
+  --checkpoint checkpoints/clothing_v5_checkpoint_latest_best.pt \
+  --out submissions/clothing_v5_v1.json \
+  --contributor YOUR_GITHUB_HANDLE \
+  --dataset-used "Fashionpedia-CC-BY-4.0" \
+  --copy-to-submissions
 ```
+
+Repeat for each model you trained, e.g.:
+- `submissions/clothing_v5_v1.json` + `submissions/clothing_v5_v1.pt`
+- `submissions/fashionpedia_v1.json` + `submissions/fashionpedia_v1.pt`
+- `submissions/deep_fashion_vision_v1.json` + `submissions/deep_fashion_vision_v1.pt`
+- `submissions/polyvore_compatibility_v1.json` + `submissions/polyvore_compatibility_v1.pt`
+- `submissions/multi_dataset_v1.json` + `submissions/multi_dataset_v1.pt`
+
+> **Git LFS Check:** Make sure `git lfs install` was run before `git add`. Check `.gitattributes` tracks `*.pt`, `*.pth`, `*.onnx`. Confirm with `git lfs ls-files` before pushing.
 
 ---
 
-## 🛑 Automated Rejection Criteria
+## 🛑 Automated CI Rejection Criteria
 
-Submissions will be automatically rejected if:
-- Checkpoint file SHA-256 checksum mismatch.
-- Class-to-index mapping incompatible with production taxonomy.
-- Missing RNG state or incomplete training history.
-- Performance regressions on held-out test datasets.
-- Inference latency exceeds 300ms on standard CPU reference test.
+Pull Requests will fail GitHub Actions CI if:
+- `isMockCheckpoint` is `true`
+- Required manifest keys (`submissionId`, `modelKey`, `checkpointSha256`, `isMockCheckpoint`) are missing
+- SHA-256 of `submissions/<name>.pt` does not match `checkpointSha256`
+- Unit tests (`python tests/run_tests.py`) fail

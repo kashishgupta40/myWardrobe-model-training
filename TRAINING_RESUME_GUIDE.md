@@ -1,44 +1,39 @@
 # Training Resumption & Atomic Checkpoint Guide
 
-This document describes the atomic checkpointing system and multi-library RNG state resumption protocol implemented in `myWardrobe-model-training`.
+All 6 training pipelines in `myWardrobe-model-training` use atomic checkpoint swapping and full RNG persistence so interrupted training runs resume deterministically.
 
 ---
 
-## 🔒 Atomic Checkpoint Design
+## 🔒 Atomic Checkpointing
 
-To prevent corrupted checkpoint files during sudden power loss or training interruption, all checkpoint saving uses an **atomic temporary swap pattern**:
-
-1. Model parameters, optimizer state, scheduler state, training history, and RNG states are serialized to a temporary file (`.pt.tmp`).
-2. Once serialization succeeds, the file is atomically renamed (`os.replace`) to the target checkpoint path (`checkpoint_latest.pt`).
-3. If the current validation metric achieves a new record, an atomic copy is also written to `checkpoint_best.pt`.
-4. SHA-256 checksum is calculated and logged immediately upon completion.
+1. Every epoch serializes model weights, optimizer state, LR scheduler state, training history, and RNG states to `<name>.pt.tmp`.
+2. `os.replace` atomically swaps `<name>.pt.tmp` into `<name>_checkpoint_latest.pt`.
+3. When validation Macro-F1 reaches a new high, an atomic copy is written to `<name>_checkpoint_latest_best.pt`.
+4. Submit the `*_best.pt` file via `scripts/package/package_submission.py --copy-to-submissions`.
 
 ---
 
-## 🎲 Multi-Library RNG State Persistence
+## 🎲 Restored States on `--resume`
 
-To ensure 100% bit-exact reproducible training resumption, checkpoints store state from four random number generators:
-1. **Python `random`**: `random.getstate()`
-2. **PyTorch CPU `torch`**: `torch.get_rng_state()`
-3. **PyTorch CUDA `torch.cuda`**: `torch.cuda.get_rng_state_all()`
-4. **NumPy `np.random`**: `np.random.get_state()`
-5. **PyTorch DataLoader Generator**: `dataloader_generator.get_state()`
+- Model `state_dict`
+- `AdamW` optimizer state & `CosineAnnealingLR` scheduler state
+- `epoch`, `global_step`, `best_validation_metric`, and full `training_history`
+- Python `random`, NumPy `np.random`, PyTorch CPU, PyTorch CUDA, and `DataLoader` generator states
 
 ---
 
-## ⏯️ How to Resume Training
-
-To resume training from an existing checkpoint:
+## ⏯️ Resuming Any Model
 
 ```bash
+# Example: Resume ClothingV5
 python scripts/train/train_model.py \
-  --model indofashion \
-  --config configs/production_baselines/indofashion_baseline.yaml \
-  --resume checkpoints/indofashion_checkpoint_latest.pt
-```
+  --model clothing_v5 \
+  --config configs/production_baselines/clothing_v5_baseline.yaml \
+  --resume checkpoints/clothing_v5_checkpoint_latest.pt
 
-The script will:
-- Restore model parameters and optimizer learning rate schedules.
-- Restore exact epoch count, global step counter, and best validation metric.
-- Restore random number generator states across Python, NumPy, PyTorch, and DataLoader.
-- Log confirmation of RNG restoration.
+# Example: Resume Fashionpedia
+python scripts/train/train_model.py \
+  --model fashionpedia \
+  --config configs/production_baselines/fashionpedia_baseline.yaml \
+  --resume checkpoints/fashionpedia_checkpoint_latest.pt
+```

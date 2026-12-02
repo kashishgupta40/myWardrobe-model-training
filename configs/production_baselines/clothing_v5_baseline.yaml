@@ -1,0 +1,30 @@
+# ClothingV5 Production Baseline Training Configuration
+model:
+  name: "MobileNetV3ClothingNet"
+  architecture: "ClothingV5-MobileNetV3ClothingNet"
+  backbone: "mobilenet_v3_large"
+  num_mains: 5
+  num_subtypes: 30
+  num_colors: 10
+
+training:
+  epochs: 15
+  batch_size: 32
+  learning_rate: 0.001
+  optimizer: "AdamW"
+  loss_weights:
+    main: 1.0
+    subtype: 2.0
+    color: 0.5
+  seed: 42
+  num_workers: 0
+
+preprocessing:
+  image_size: [224, 224]
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+dataset:
+  name: "ClothingV5 Unified Taxonomy Manifest (30 Subtypes)"
+  manifest_path: "datasets/manifests/clothing_v5_manifest.csv"
+  max_samples: null

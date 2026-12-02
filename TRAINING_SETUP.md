@@ -1,59 +1,61 @@
 # Independent Training Environment Setup Guide
 
-This guide describes how to set up an independent model training environment on Windows or Linux (Dell, ASUS, or custom GPU workstations) without relying on hardcoded machine paths.
+Set up `myWardrobe-model-training` cleanly on Windows or Linux with CPU or NVIDIA CUDA GPU acceleration and Git LFS support.
 
 ---
 
-## 💻 Hardware & Operating System Requirements
+## 💻 Hardware & Software Prerequisites
 
-- **OS**: Windows 10/11 (PowerShell) or Linux (Ubuntu 20.04/22.04 LTS).
+- **OS**: Windows 10/11 (PowerShell) or Linux (Ubuntu 20.04/22.04+ LTS).
 - **Python**: Python 3.10, 3.11, or 3.12 (64-bit).
-- **RAM**: Minimum 16 GB (32 GB recommended).
-- **GPU (Optional for acceleration)**: NVIDIA GPU with CUDA 11.8 or 12.1+ (Minimum 8 GB VRAM).
-- **Storage**: SSD with at least 50 GB free space for datasets and checkpoints.
+- **Git LFS**: Required to download and push `.pt` / `.pth` / `.onnx` checkpoints (`git lfs install`).
+- **RAM**: Minimum 16 GB (32 GB recommended for full Fashionpedia dataset prep).
+- **GPU (Recommended)**: NVIDIA GPU with CUDA 12.1+ (≥ 8 GB VRAM).
+- **Disk Space**: 50 GB+ free SSD space for raw Fashionpedia images, cropped samples, and checkpoints.
 
 ---
 
-## 🔧 Automated Setup Scripts
+## 🔧 Environment Setup
 
-### Option A: Windows PowerShell Setup
+### Option A: Windows PowerShell Automated Setup
 ```powershell
+git lfs install
 .\scripts\setup\setup_environment.ps1
 ```
 
-### Option B: Cross-Platform Python Setup
+### Option B: Cross-Platform Manual Setup
 ```bash
-# 1. Create Virtual Environment
+git lfs install
 python -m venv .venv
 
-# 2. Activate Environment
-# Windows:
+# Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
-# Linux/macOS:
+# Linux / macOS:
 source .venv/bin/activate
 
-# 3. Upgrade pip & setuptools
 python -m pip install --upgrade pip setuptools wheel
 
-# 4. Install Dependencies
-# For CPU development / testing:
+# Choose CPU (smoke testing/eval) or GPU CUDA 12.1 (training):
 pip install -r requirements/requirements-cpu.txt
-
-# For CUDA GPU training:
+# OR:
 pip install -r requirements/requirements-gpu.txt
 ```
 
 ---
 
-## 🔍 Verification
+## 🔍 Verification Commands
 
-Run the environment verification script:
 ```bash
 python scripts/setup/check_environment.py
-```
-Outputs CPU cores, available RAM, PyTorch installation, CUDA availability, GPU device name, and VRAM.
-
-Run GPU detection script:
-```bash
 python scripts/setup/verify_gpu.py
+python tests/run_tests.py
+```
+
+---
+
+## ⚡ PowerShell Quick Launcher
+
+You can also launch any of the 6 models via:
+```powershell
+.\scripts\train\launch_training.ps1 -Model clothing_v5 -Config configs/production_baselines/clothing_v5_baseline.yaml
 ```

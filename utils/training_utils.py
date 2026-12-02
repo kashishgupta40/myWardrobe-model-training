@@ -10,6 +10,7 @@ import random
 import time
 import hashlib
 import logging
+import shutil
 import tracemalloc
 from typing import Dict, List, Tuple, Any, Optional
 
@@ -218,7 +219,7 @@ def save_resumable_checkpoint(
         base_name = os.path.basename(checkpoint_path).replace(".pt", "_best.pt")
         best_path = os.path.join(dir_name, base_name)
         tmp_best = best_path + ".tmp"
-        torch.save(checkpoint_data, tmp_best)
+        shutil.copy2(checkpoint_path, tmp_best)
         os.replace(tmp_best, best_path)
 
     logger.info(f"Saved atomic resumable checkpoint to '{checkpoint_path}' (SHA-256: {sha256[:12]}..., Mock: {is_mock_checkpoint})")
@@ -283,7 +284,8 @@ def load_resumable_checkpoint(
 
     if "cuda_rng_state" in checkpoint_data and checkpoint_data["cuda_rng_state"] is not None and torch.cuda.is_available():
         try:
-            torch.cuda.set_rng_state_all(checkpoint_data["cuda_rng_state"])
+            c_rng = [t.cpu() if isinstance(t, torch.Tensor) else t for t in checkpoint_data["cuda_rng_state"]]
+            torch.cuda.set_rng_state_all(c_rng)
             rng_restored = True
         except Exception as e:
             logger.warning(f"Could not restore CUDA RNG state: {e}")
