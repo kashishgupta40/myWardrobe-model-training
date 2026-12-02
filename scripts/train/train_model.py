@@ -28,6 +28,7 @@ def main():
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
     parser.add_argument("--out-dir", type=str, default=None, help="Output directory for checkpoints")
     parser.add_argument("--resume", type=str, default=None, help="Path to checkpoint to resume training from")
+    parser.add_argument("--allow-mock", action="store_true", help="Allow synthetic mock dataset fallback for test runs")
     args = parser.parse_args()
 
     epochs = args.epochs
@@ -45,17 +46,19 @@ def main():
             seed = t_cfg.get("seed", seed)
             samples = d_cfg.get("max_samples", samples)
 
-    logger.info(f"Starting training run: Model='{args.model}', Epochs={epochs}, BatchSize={batch_size}, Samples={samples}, Seed={seed}")
+    logger.info(f"Starting training run: Model='{args.model}', Epochs={epochs}, BatchSize={batch_size}, Samples={samples}, Seed={seed}, AllowMock={args.allow_mock}")
 
     if args.model == "fashionpedia":
-        manifest = run_fashionpedia_training(epochs=epochs, batch_size=batch_size, max_samples=samples, seed=seed, out_dir=args.out_dir, resume_path=args.resume)
+        manifest = run_fashionpedia_training(epochs=epochs, batch_size=batch_size, max_samples=samples, seed=seed, out_dir=args.out_dir, resume_path=args.resume, allow_mock=args.allow_mock)
     elif args.model == "indofashion":
-        manifest = run_indofashion_training(epochs=epochs, batch_size=batch_size, max_samples=samples, seed=seed, out_dir=args.out_dir, resume_path=args.resume)
+        manifest = run_indofashion_training(epochs=epochs, batch_size=batch_size, max_samples=samples, seed=seed, out_dir=args.out_dir, resume_path=args.resume, allow_mock=args.allow_mock)
     elif args.model == "multi_dataset":
-        manifest = run_multi_dataset_training(epochs=epochs, batch_size=batch_size, max_samples=samples, seed=seed, out_dir=args.out_dir, resume_path=args.resume)
+        manifest = run_multi_dataset_training(epochs=epochs, batch_size=batch_size, max_samples=samples, seed=seed, out_dir=args.out_dir, resume_path=args.resume, allow_mock=args.allow_mock)
 
     logger.info("Training finished successfully!")
     logger.info(f"Checkpoint SHA-256: {manifest.get('checkpointSha256')}")
+    if manifest.get("isMockData"):
+        logger.warning("[NOTICE] This checkpoint was generated using MOCK synthetic data and CANNOT be packaged as a production candidate submission!")
 
 if __name__ == "__main__":
     main()

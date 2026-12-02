@@ -45,7 +45,8 @@ def run_multi_dataset_training(
     seed: int = 42,
     num_workers: int = 0,
     out_dir: Optional[str] = None,
-    resume_path: Optional[str] = None
+    resume_path: Optional[str] = None,
+    allow_mock: bool = False
 ) -> Dict[str, Any]:
     start_time = time.time()
     start_memory_tracking()
@@ -76,7 +77,8 @@ def run_multi_dataset_training(
         transform=transform,
         repo_root=repo_root,
         max_samples=max_samples,
-        seed=seed
+        seed=seed,
+        allow_mock=allow_mock
     )
 
     val_dataset = MultiDatasetFashionLoader(
@@ -84,7 +86,8 @@ def run_multi_dataset_training(
         transform=transform,
         repo_root=repo_root,
         max_samples=min(max_samples, 100),
-        seed=seed
+        seed=seed,
+        allow_mock=allow_mock
     )
 
     train_loader = DataLoader(
@@ -234,7 +237,8 @@ def run_multi_dataset_training(
             preprocessing_config=preprocessing_config,
             checkpoint_path=checkpoint_latest_path,
             is_best=is_best,
-            dataloader_generator=dl_generator
+            dataloader_generator=dl_generator,
+            is_mock_checkpoint=train_dataset.is_mock
         )
 
     total_duration = round(time.time() - start_time, 2)
@@ -245,6 +249,7 @@ def run_multi_dataset_training(
         "architecture": "MultiDatasetFashionNet-ResNet50",
         "checkpointPath": checkpoint_latest_path,
         "checkpointSha256": sha256,
+        "isMockData": train_dataset.is_mock,
         "executionTimeSeconds": total_duration,
         "peakRamMb": peak_ram,
         "finalMetrics": history[-1] if history else {}
@@ -261,6 +266,7 @@ if __name__ == "__main__":
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--allow-mock", action="store_true", help="Allow synthetic mock dataset fallback")
     args = parser.parse_args()
 
-    run_multi_dataset_training(epochs=args.epochs, batch_size=args.batch_size, max_samples=args.samples, seed=args.seed)
+    run_multi_dataset_training(epochs=args.epochs, batch_size=args.batch_size, max_samples=args.samples, seed=args.seed, allow_mock=args.allow_mock)

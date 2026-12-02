@@ -1,5 +1,5 @@
 """
-Fashionpedia PyTorch Dataset Loader with Stratified Sampling.
+Fashionpedia PyTorch Dataset Loader with Stratified Sampling & Strict Real Dataset Guardrails.
 License: Creative Commons Attribution 4.0 International (CC BY 4.0).
 """
 
@@ -38,7 +38,8 @@ class FashionpediaDataset(Dataset):
         split: str = "train",
         transform=None,
         max_samples: Optional[int] = None,
-        seed: int = 42
+        seed: int = 42,
+        allow_mock: bool = False
     ):
         self.annotation_path = annotation_path
         self.image_dir = image_dir
@@ -46,6 +47,8 @@ class FashionpediaDataset(Dataset):
         self.transform = transform
         self.max_samples = max_samples
         self.seed = seed
+        self.allow_mock = allow_mock
+        self.is_mock = False
 
         self.categories = {}
         self.attributes = {}
@@ -111,8 +114,15 @@ class FashionpediaDataset(Dataset):
                         })
             except Exception as e:
                 logger.error(f"Error loading Fashionpedia annotations: {e}")
+                if not self.allow_mock:
+                    raise FileNotFoundError(f"[REAL DATASET REQUIRED] Fashionpedia annotation file at '{self.annotation_path}' is invalid: {e}. Pass --allow-mock for mock testing.")
                 raw_samples = self._initialize_mock_samples()
         else:
+            if not self.allow_mock:
+                raise FileNotFoundError(
+                    f"[REAL DATASET REQUIRED] Fashionpedia annotation file not found at '{self.annotation_path}'. "
+                    f"Real model training requires valid dataset annotations. Use --allow-mock explicitly for synthetic test runs."
+                )
             raw_samples = self._initialize_mock_samples()
 
         self.total_available = len(raw_samples)
@@ -159,6 +169,8 @@ class FashionpediaDataset(Dataset):
         self.sampled_counts = {c: s_counts.get(c, 0) for c in CATEGORY_CLASSES}
 
     def _initialize_mock_samples(self) -> List[Dict[str, Any]]:
+        self.is_mock = True
+        logger.warning("[MOCK DATASET ACTIVE] Fashionpedia dataset is operating with MOCK synthetic data.")
         mock_cats = [
             "shirt, blouse", "top, t-shirt, sweatshirt", "pants", "skirt", "dress",
             "saree, sari", "jacket", "sweater", "coat", "bag, wallet", "shoe"

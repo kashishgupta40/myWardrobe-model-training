@@ -2,9 +2,16 @@
 IndoFashion ResNet-50 Neural Network Architecture.
 """
 
-import torch
-import torch.nn as nn
-from torchvision import models
+try:
+    import torch
+    import torch.nn as nn
+    from torchvision import models
+    HAS_TORCH = True
+except ImportError:
+    torch = None
+    nn = object
+    models = None
+    HAS_TORCH = False
 
 INDO_CLASSES = [
     'saree', 'women_kurta', 'kurta_men', 'lehenga', 'leggings_and_salwars',
@@ -12,10 +19,12 @@ INDO_CLASSES = [
     'blouse', 'gowns', 'petticoats', 'mojaris_women', 'mojaris_men'
 ]
 
-class IndoFashionResNet(nn.Module):
+class IndoFashionResNet(nn.Module if HAS_TORCH else object):
     """ResNet-50 Neural Classifier fine-tuned for 15 Indian Ethnic Garment Categories."""
 
     def __init__(self, num_classes: int = len(INDO_CLASSES)):
+        if not HAS_TORCH:
+            raise RuntimeError("PyTorch is required to instantiate IndoFashionResNet.")
         super(IndoFashionResNet, self).__init__()
         backbone = models.resnet50(weights=models.ResNet50_Weights.DEFAULT)
         self.features = nn.Sequential(*list(backbone.children())[:-1])

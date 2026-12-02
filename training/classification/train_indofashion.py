@@ -41,7 +41,8 @@ def run_indofashion_training(
     seed: int = 42,
     num_workers: int = 0,
     out_dir: Optional[str] = None,
-    resume_path: Optional[str] = None
+    resume_path: Optional[str] = None,
+    allow_mock: bool = False
 ) -> Dict[str, Any]:
     start_time = time.time()
     start_memory_tracking()
@@ -77,7 +78,8 @@ def run_indofashion_training(
         transform=transform,
         max_samples=max_samples,
         seed=seed,
-        is_train=True
+        is_train=True,
+        allow_mock=allow_mock
     )
 
     val_dataset = IndoFashionDataset(
@@ -86,7 +88,8 @@ def run_indofashion_training(
         transform=transform,
         max_samples=min(max_samples, 150),
         seed=seed,
-        is_train=False
+        is_train=False,
+        allow_mock=allow_mock
     )
 
     train_loader = DataLoader(
@@ -229,7 +232,8 @@ def run_indofashion_training(
             preprocessing_config=preprocessing_config,
             checkpoint_path=checkpoint_latest_path,
             is_best=is_best,
-            dataloader_generator=dl_generator
+            dataloader_generator=dl_generator,
+            is_mock_checkpoint=train_dataset.is_mock
         )
 
     total_duration = round(time.time() - start_time, 2)
@@ -240,6 +244,7 @@ def run_indofashion_training(
         "architecture": "IndoFashionResNet-ResNet50",
         "checkpointPath": checkpoint_latest_path,
         "checkpointSha256": sha256,
+        "isMockData": train_dataset.is_mock,
         "classes": INDO_CLASSES,
         "numClasses": len(INDO_CLASSES),
         "executionTimeSeconds": total_duration,
@@ -258,6 +263,7 @@ if __name__ == "__main__":
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--allow-mock", action="store_true", help="Allow synthetic mock dataset fallback")
     args = parser.parse_args()
 
-    run_indofashion_training(epochs=args.epochs, batch_size=args.batch_size, max_samples=args.samples, seed=args.seed)
+    run_indofashion_training(epochs=args.epochs, batch_size=args.batch_size, max_samples=args.samples, seed=args.seed, allow_mock=args.allow_mock)

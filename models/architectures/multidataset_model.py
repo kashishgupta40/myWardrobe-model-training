@@ -2,17 +2,26 @@
 Multi-Dataset Unified Fashion Classifier Architecture.
 """
 
-import torch
-import torch.nn as nn
-from torchvision import models
+try:
+    import torch
+    import torch.nn as nn
+    from torchvision import models
+    HAS_TORCH = True
+except ImportError:
+    torch = None
+    nn = object
+    models = None
+    HAS_TORCH = False
 
 MULTI_CATEGORIES = ["Tops", "Bottoms", "Dresses", "Sarees", "Ethnic Wear", "Outerwear", "Footwear", "Jewellery", "Bags", "Accessories"]
 ETHNIC_SUBTYPES = ["Saree", "Kurti", "Lehenga", "Dupatta", "Anarkali"]
 
-class MultiDatasetFashionNet(nn.Module):
+class MultiDatasetFashionNet(nn.Module if HAS_TORCH else object):
     """Deep PyTorch Multi-Task Neural Network trained on real verified dataset."""
 
     def __init__(self, num_categories: int = len(MULTI_CATEGORIES), num_ethnic: int = len(ETHNIC_SUBTYPES)):
+        if not HAS_TORCH:
+            raise RuntimeError("PyTorch is required to instantiate MultiDatasetFashionNet.")
         super(MultiDatasetFashionNet, self).__init__()
         backbone = models.resnet50(weights=models.ResNet50_Weights.DEFAULT)
         self.features = nn.Sequential(*list(backbone.children())[:-1])

@@ -1,5 +1,5 @@
 """
-IndoFashion PyTorch Dataset Loader with Stratified Sampling.
+IndoFashion PyTorch Dataset Loader with Stratified Sampling & Strict Real Dataset Guardrails.
 """
 
 import os
@@ -32,9 +32,11 @@ IDX_TO_CLASS = {idx: cls for idx, cls in enumerate(INDO_CLASSES)}
 class IndoFashionDataset(Dataset):
     """PyTorch Dataset loading IndoFashion images with stratified balanced sampling."""
 
-    def __init__(self, json_path: str, base_dir: str, transform=None, max_samples: Optional[int] = None, seed: int = 42, is_train: bool = True):
+    def __init__(self, json_path: str, base_dir: str, transform=None, max_samples: Optional[int] = None, seed: int = 42, is_train: bool = True, allow_mock: bool = False):
         self.base_dir = base_dir
         self.transform = transform
+        self.allow_mock = allow_mock
+        self.is_mock = False
         self.samples: List[Tuple[str, int]] = []
         self.available_counts: Dict[str, int] = {}
         self.sampled_counts: Dict[str, int] = {}
@@ -42,6 +44,11 @@ class IndoFashionDataset(Dataset):
         self.unique_images_count = 0
 
         if not os.path.exists(json_path):
+            if not self.allow_mock:
+                raise FileNotFoundError(
+                    f"[REAL DATASET REQUIRED] IndoFashion JSON file not found at '{json_path}'. "
+                    f"Real model training requires valid dataset files. Use --allow-mock explicitly for synthetic test runs."
+                )
             self._init_mock_samples()
             return
 
@@ -70,6 +77,15 @@ class IndoFashionDataset(Dataset):
         for paths in by_class.values():
             all_unique_paths.update(paths)
         self.unique_images_count = len(all_unique_paths)
+
+        if self.total_available == 0:
+            if not self.allow_mock:
+                raise FileNotFoundError(
+                    f"[REAL DATASET REQUIRED] IndoFashion dataset file '{json_path}' contained 0 valid image references. "
+                    f"Real model training requires valid dataset files. Use --allow-mock explicitly for synthetic test runs."
+                )
+            self._init_mock_samples()
+            return
 
         rng = random.Random(seed)
         selected_samples: List[Tuple[str, int]] = []
@@ -109,6 +125,8 @@ class IndoFashionDataset(Dataset):
         self.sampled_counts = {cls: counts.get(cls, 0) for cls in INDO_CLASSES}
 
     def _init_mock_samples(self):
+        self.is_mock = True
+        logger.warning("[MOCK DATASET ACTIVE] IndoFashion dataset is operating with MOCK synthetic data.")
         for idx in range(30):
             self.samples.append(("mock_path", idx % len(INDO_CLASSES)))
         self.available_counts = {cls: 2 for cls in INDO_CLASSES}

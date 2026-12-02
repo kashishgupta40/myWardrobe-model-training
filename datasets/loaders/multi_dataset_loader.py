@@ -1,5 +1,5 @@
 """
-Multi-Dataset PyTorch Unified Loader.
+Multi-Dataset PyTorch Unified Loader with Strict Real Dataset Guardrails.
 Unified loader for real photographic fashion items from validated manifests.
 """
 
@@ -38,12 +38,15 @@ class MultiDatasetFashionLoader(Dataset):
         transform=None,
         repo_root: str = None,
         max_samples: Optional[int] = None,
-        seed: int = 42
+        seed: int = 42,
+        allow_mock: bool = False
     ):
         self.split = split
         self.transform = transform
         self.max_samples = max_samples
         self.seed = seed
+        self.allow_mock = allow_mock
+        self.is_mock = False
         self.repo_root = repo_root or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
         self.manifest_path = manifest_path or os.path.join(self.repo_root, "datasets", "manifests", "dataset_manifest.json")
@@ -96,6 +99,11 @@ class MultiDatasetFashionLoader(Dataset):
                 })
 
         if not valid_samples:
+            if not self.allow_mock:
+                raise FileNotFoundError(
+                    f"[REAL DATASET REQUIRED] Multi-dataset manifest at '{self.manifest_path}' not found or contains zero valid samples for split '{self.split}'. "
+                    f"Real model training requires valid dataset files. Use --allow-mock explicitly for synthetic test runs."
+                )
             valid_samples = self._initialize_fallback_samples()
 
         self.total_available = len(valid_samples)
@@ -137,6 +145,8 @@ class MultiDatasetFashionLoader(Dataset):
         self.sampled_counts = {c: s_counts.get(c, 0) for c in MULTI_CATEGORIES}
 
     def _initialize_fallback_samples(self) -> List[Dict[str, Any]]:
+        self.is_mock = True
+        logger.warning("[MOCK DATASET ACTIVE] Multi-dataset loader is operating with MOCK synthetic data.")
         fallback = []
         for i in range(20):
             fallback.append({

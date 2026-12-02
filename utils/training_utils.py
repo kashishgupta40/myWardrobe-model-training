@@ -157,7 +157,8 @@ def save_resumable_checkpoint(
     preprocessing_config: Dict[str, Any],
     checkpoint_path: str,
     is_best: bool = False,
-    dataloader_generator: Optional[Any] = None
+    dataloader_generator: Optional[Any] = None,
+    is_mock_checkpoint: bool = False
 ) -> str:
     """Saves complete resumable PyTorch checkpoint atomically with full RNG state persistence."""
     if not HAS_TORCH:
@@ -202,6 +203,7 @@ def save_resumable_checkpoint(
         "cuda_rng_state": cuda_rng_state,
         "numpy_rng_state": numpy_rng_state,
         "dataloader_generator_state": dl_gen_state,
+        "is_mock_checkpoint": is_mock_checkpoint,
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     }
 
@@ -219,7 +221,7 @@ def save_resumable_checkpoint(
         torch.save(checkpoint_data, tmp_best)
         os.replace(tmp_best, best_path)
 
-    logger.info(f"Saved atomic resumable checkpoint to '{checkpoint_path}' (SHA-256: {sha256[:12]}...)")
+    logger.info(f"Saved atomic resumable checkpoint to '{checkpoint_path}' (SHA-256: {sha256[:12]}..., Mock: {is_mock_checkpoint})")
     return sha256
 
 def load_resumable_checkpoint(
@@ -308,8 +310,9 @@ def load_resumable_checkpoint(
     global_step = checkpoint_data.get("global_step", 0)
     best_metric = checkpoint_data.get("best_validation_metric", 0.0)
     history = checkpoint_data.get("training_history", [])
+    is_mock_checkpoint = checkpoint_data.get("is_mock_checkpoint", False)
 
-    logger.info(f"Successfully restored checkpoint: epoch={epoch}, step={global_step}, best_metric={best_metric:.4f}, rng_restored={rng_restored}")
+    logger.info(f"Successfully restored checkpoint: epoch={epoch}, step={global_step}, best_metric={best_metric:.4f}, rng_restored={rng_restored}, is_mock={is_mock_checkpoint}")
     return {
         "epoch": epoch,
         "global_step": global_step,
@@ -322,6 +325,7 @@ def load_resumable_checkpoint(
         "dataset_manifest_version": checkpoint_data.get("dataset_manifest_version"),
         "preprocessing_config": checkpoint_data.get("preprocessing_config"),
         "dataloader_generator_state": dl_gen_state,
+        "is_mock_checkpoint": is_mock_checkpoint,
         "rng_restored": rng_restored
     }
 

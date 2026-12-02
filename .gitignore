@@ -32,6 +32,18 @@ wandb/
 Thumbs.db
 desktop.ini
 
+# Environment Variables & Secrets
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+credentials*.json
+secret*.json
+*.tar.gz
+*.zip
+
 # IDE & Editors
 .idea/
 .vscode/

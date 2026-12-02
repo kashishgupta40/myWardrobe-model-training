@@ -1,0 +1,13 @@
+{
+  "benchmarkName": "Kya Pehnu Owner-Controlled Held-Out Evaluation Set",
+  "version": "v1.0.0",
+  "description": "Fixed held-out benchmark set for auditing candidate computer vision checkpoints before production promotion.",
+  "targetCategories": ["Tops", "Bottoms", "Dresses", "Sarees", "Ethnic Wear", "Outerwear", "Footwear", "Jewellery", "Bags", "Accessories"],
+  "acceptanceThresholds": {
+    "minTop1Acc": 90.0,
+    "minMacroF1": 0.8800,
+    "maxMajorityClassRate": 25.0,
+    "maxCpuLatencyMs": 300.0,
+    "maxMemoryAllocationMb": 1500.0
+  }
+}
