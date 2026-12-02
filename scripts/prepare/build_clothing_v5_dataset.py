@@ -5,7 +5,7 @@ Sources supported:
   1. Fashionpedia COCO annotations (`datasets/raw/fashionpedia/`) - Commercial CC BY 4.0
   2. Custom labeled folders (`datasets/raw/custom_clothing/<subtype>/*.jpg|png|webp`)
   3. Optional IndoFashion (`datasets/raw/indofashion/`) ONLY with `--include-indofashion-research`
-     (Non-commercial research/eval restriction per DATASET_ACCESS_POLICY.md)
+     (Non-commercial research/eval restriction per docs/DATASET_ACCESS_POLICY.md)
 
 Outputs:
   - Cropped images in `datasets/raw/clothing_v5_crops/{train,val,test}/{subtype}/`

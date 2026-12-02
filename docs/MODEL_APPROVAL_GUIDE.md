@@ -51,7 +51,5 @@ torch.save(ckpt["model_state_dict"], "../myWardrobe/ai-service/checkpoints/deep_
 ### 3. Smoke Test in `myWardrobe`
 ```bash
 cd ../myWardrobe/ai-service
-python test_taxonomy.py
-python test_fashionpedia_mapper.py
-python verify_neural_model_and_system.py
+python -m unittest tests/test_taxonomy.py tests/test_fashionpedia_mapper.py tests/test_v5_2_real_world_pipeline.py -v
 ```

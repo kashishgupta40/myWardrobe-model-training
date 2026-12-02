@@ -11,7 +11,7 @@ import json
 import time
 import shutil
 import argparse
-from typing import Dict, Optional
+from typing import Dict
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 

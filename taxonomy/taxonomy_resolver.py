@@ -3,7 +3,7 @@ Kya Pehnu? — Master Taxonomy Resolver.
 Resolves category hierarchy, attribute defaults, and canonical mappings.
 """
 
-from typing import Dict, Any, List
+from typing import Dict
 
 CANONICAL_CATEGORIES = [
     "Tops", "Bottoms", "Dresses", "Sarees", "Ethnic Wear",

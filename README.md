@@ -48,7 +48,7 @@ python tests/run_tests.py
 ```
 
 ### 3. Download Datasets & Build Prepared Manifests
-See [`DATASET_ACCESS_POLICY.md`](./DATASET_ACCESS_POLICY.md) for where to place Fashionpedia / custom / IndoFashion data in `datasets/raw/`, then run:
+See [`docs/DATASET_ACCESS_POLICY.md`](docs/DATASET_ACCESS_POLICY.md) for where to place Fashionpedia / custom / IndoFashion data in `datasets/raw/`, then run:
 ```bash
 # Audit raw datasets
 python scripts/validate/validate_datasets.py
@@ -102,12 +102,12 @@ Commit `submissions/<name>.pt` + `submissions/<name>.json` and open a Pull Reque
 
 ## 📚 Documentation Directory
 
-- [`CONTRIBUTOR_GUIDE.md`](./CONTRIBUTOR_GUIDE.md) — Step-by-step contributor workflow and rules.
-- [`DATASET_ACCESS_POLICY.md`](./DATASET_ACCESS_POLICY.md) — Dataset download paths, manifest builders, and commercial license rules.
-- [`MODEL_CATALOG.md`](./MODEL_CATALOG.md) — Detailed architecture specs, heads, loss weights, and production mappings.
-- [`MODEL_SUBMISSION_GUIDE.md`](./MODEL_SUBMISSION_GUIDE.md) — How to submit trained `.pt` weights via Git LFS and JSON manifests.
-- [`MODEL_EVALUATION_POLICY.md`](./MODEL_EVALUATION_POLICY.md) — Acceptance thresholds and evaluation methodology.
-- [`TRAINING_SETUP.md`](./TRAINING_SETUP.md) — Windows/Linux CPU & CUDA setup guide.
-- [`TRAINING_RESUME_GUIDE.md`](./TRAINING_RESUME_GUIDE.md) — Resumable training & RNG persistence.
-- [`MODEL_APPROVAL_GUIDE.md`](./MODEL_APPROVAL_GUIDE.md) — Owner verification and promotion steps into `myWardrobe`.
-- [`SECURITY_POLICY.md`](./SECURITY_POLICY.md) — Privacy and zero-credential rules.
+- [`docs/CONTRIBUTOR_GUIDE.md`](docs/CONTRIBUTOR_GUIDE.md) — Step-by-step contributor workflow and rules.
+- [`docs/DATASET_ACCESS_POLICY.md`](docs/DATASET_ACCESS_POLICY.md) — Dataset download paths, manifest builders, and commercial license rules.
+- [`docs/MODEL_CATALOG.md`](docs/MODEL_CATALOG.md) — Detailed architecture specs, heads, loss weights, and production mappings.
+- [`docs/MODEL_SUBMISSION_GUIDE.md`](docs/MODEL_SUBMISSION_GUIDE.md) — How to submit trained `.pt` weights via Git LFS and JSON manifests.
+- [`docs/MODEL_EVALUATION_POLICY.md`](docs/MODEL_EVALUATION_POLICY.md) — Acceptance thresholds and evaluation methodology.
+- [`docs/TRAINING_SETUP.md`](docs/TRAINING_SETUP.md) — Windows/Linux CPU & CUDA setup guide.
+- [`docs/TRAINING_RESUME_GUIDE.md`](docs/TRAINING_RESUME_GUIDE.md) — Resumable training & RNG persistence.
+- [`docs/MODEL_APPROVAL_GUIDE.md`](docs/MODEL_APPROVAL_GUIDE.md) — Owner verification and promotion steps into `myWardrobe`.
+- [`docs/SECURITY_POLICY.md`](docs/SECURITY_POLICY.md) — Privacy and zero-credential rules.

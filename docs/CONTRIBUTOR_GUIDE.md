@@ -35,7 +35,7 @@ graph TD
 ## 🚀 Exact Contributor Commands
 
 ### Step 1: Prepare Datasets
-1. Download Fashionpedia into `datasets/raw/fashionpedia/` (see `DATASET_ACCESS_POLICY.md`).
+1. Download Fashionpedia into `datasets/raw/fashionpedia/` (see `docs/DATASET_ACCESS_POLICY.md`).
 2. Optionally add custom labeled folders under `datasets/raw/custom_clothing/<v5_subtype>/*.jpg` (see `taxonomy/clothing_v5_mapping.json` for exact 30 subtype names).
 3. Run the preparation pipeline:
 ```bash
