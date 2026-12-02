@@ -6,14 +6,6 @@ This repository provides an isolated, reproducible workspace for dataset prepara
 
 ---
 
-## 🔒 Security & Scope Boundaries
-
-This repository is **strictly isolated** from the main Kya Pehnu? production repository:
-- **NO Production Secrets**: Zero API keys, JWT secrets, database credentials, or Neon PostgreSQL URLs.
-- **NO Main Application Code**: Flutter frontend and Spring Boot backend source codes are excluded.
-- **NO Direct Production Access**: Contributor checkpoints cannot alter or deploy directly to production without explicit owner review and validation.
-
----
 
 ## 🚀 Quick Start Guide
 
